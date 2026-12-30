@@ -75,6 +75,24 @@ unedited section if the fit fails. Both files need at least eight seconds,
 and the program loads them into memory. For long recordings, check a short
 excerpt near each end by ear.
 
+## What if the noise sounds like the signal?
+
+I tried the same 24 synthetic pairs at 19 noise levels. I added either white
+noise or a separate sequence of random impacts to the second mic. At −6 dB
+the extra sound has about twice the RMS amplitude of the original track.
+TakeAlign found a match for **24 of 24** pairs with white noise and just
+**7 of 24** with the extra impacts.
+
+![Number of clock estimates returned at each noise level. Competing impacts make matching much harder.](examples/noise_sweep.png)
+
+Of [912 trials](examples/noise_sweep.csv), 573 returned an estimate and 339
+declined. For each estimate I compared the fitted clock against the known
+one at both ends of the overlap. The largest error was 0.072 ms. The two
+clocks are linear in this experiment, so the worst error has to be at an end.
+
+Those numbers describe 24-second clips of sharp, isolated sounds. I wouldn't
+expect the same results with speech in a room full of people.
+
 ## Development
 
 ```sh
@@ -85,5 +103,9 @@ uv run python examples/plot.py
 ```
 
 The last command rebuilds the figure after you've made the demo WAVs.
+For the second figure, run `uv run python examples/noise_sweep.py sweep.csv`
+with a new filename. [The plot script](examples/plot_sweep.py) reads the
+checked-in copy at `examples/noise_sweep.csv`.
+
 The [tests](tests/test_alignment.py) include a clock running slow, unequal
 sample rates, opposite stereo channels, a cut halfway through and unrelated noise.
